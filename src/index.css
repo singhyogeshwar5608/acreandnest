@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans text-sage-800 antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.image-reveal {
+  position: relative;
+  overflow: hidden;
+}
+
+.values-full-bleed {
+  width: 100%;
+}
+
+@media (max-width: 639px) {
+  .values-full-bleed {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+}
+
+.image-reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #5a624e;
+  transform: translateY(100%);
+  animation: reveal-mask var(--reveal-duration, 8s) ease-in-out infinite;
+  animation-delay: var(--reveal-delay, 0s);
+  animation-fill-mode: forwards;
+  pointer-events: none;
+}
+
+.slide-cycle {
+  opacity: 0;
+  animation: slide-cycle var(--slide-duration, 16s) linear infinite;
+  animation-delay: var(--slide-delay, 0s);
+}
+
+@keyframes slide-cycle {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes reveal-mask {
+  0% {
+    transform: translateY(100%);
+  }
+  40% {
+    transform: translateY(-100%);
+  }
+  90% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
